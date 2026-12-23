@@ -8,17 +8,29 @@ import { storeEmbeddings } from "./storeEmbeddings.js"
 import { retriveChunks } from "./getUserData.js"
 import { buildContext } from "./context.js"
 import { generateResponse } from "./genrateRespose.js"
+import { mkdir } from "node:fs/promises";
 
-const storage  = multer.diskStorage({
-    destination: function(req,file,cb){
-        cb(null,'upload/')
-    },
-    filename: function (req,file,cb){
-        const suffix = Date.now() + '-' + Math.round(Math.random() * 1e9)
-        cb(null, `${suffix}-${file.originalname}`)
+const uploadDir = process.env.VERCEL
+  ? "/tmp/pdf-rag-uploads"
+  : path.resolve("upload");
+
+const storage = multer.diskStorage({
+  destination: async (req, file, cb) => {
+    try {
+      // Create directory if it doesn't exist
+      await mkdir(uploadDir, { recursive: true });
+
+      cb(null, uploadDir);
+    } catch (error) {
+      cb(error);
     }
-})
+  },
 
+  filename: (req, file, cb) => {
+    const filename = `${randomUUID()}-${path.basename(file.originalname)}`;
+    cb(null, filename);
+  },
+});
 const upload = multer({ storage: storage })
 
 const app = express()
