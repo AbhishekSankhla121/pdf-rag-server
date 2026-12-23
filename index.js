@@ -2,7 +2,7 @@ import express from "express"
 import cors from 'cors'
 import multer from "multer"
 import { loadPdf } from "./loadpdf.js"
-import "dotenv"
+import "dotenv/config";
 import { createEmbeddings } from "./createEmbeddings.js"
 import { storeEmbeddings } from "./storeEmbeddings.js"
 import { retriveChunks } from "./getUserData.js"
@@ -61,4 +61,10 @@ app.post("/upload/pdf", upload.single('pdf'),async(req,res)=>{
 
 
 
-app.listen(PORT,console.log(`server started on ${PORT}`))
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server started on ${PORT}`);
+    });
+}
+
+export default app;
