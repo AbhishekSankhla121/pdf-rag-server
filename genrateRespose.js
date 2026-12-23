@@ -20,7 +20,7 @@ export async function generateResponse(query, context) {
                     provided context.
 
                     If the answer is not available in the context,
-                    say you don't know.
+                    say "you don't know please upload a pdf file to ask new question".
 
                     
                     Context:
