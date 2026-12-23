@@ -1,18 +1,34 @@
+
 import { PDFParse } from "pdf-parse";
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 
+export const loadPdf = async (filePath) => {
+    const buffer = await readFile(filePath);
 
-export const loadPdf= async(
-    filePath
-)=>{
     const parser = new PDFParse({
-    data: new Uint8Array(readFileSync(filePath)),
-  });
-  try {
-   const { pages } = await parser.getText();
-   return pages.map((element)=> element.text)
-  } catch (error) {
-    console.log("error while loading pdf",error)
-  }
+        data: new Uint8Array(buffer),
+    });
 
-}
+    try {
+        const result = await parser.getText();
+
+        const text = result.pages
+            .map(page => page.text)
+            .join("\n\n")
+            .trim();
+
+        if (!text) {
+            throw new Error("No readable text found in PDF");
+        }
+
+        console.log("Extracted PDF text length:", text.length);
+
+        return text;
+
+    } catch (error) {
+        console.error("Error while loading PDF:", error);
+        throw error;
+    } finally {
+        await parser.destroy();
+    }
+};
