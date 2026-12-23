@@ -41,6 +41,7 @@ app.get("/chat",async(req,res)=>{
      if(!userID || !message) return req.status(404).json({message:"required all fields"})
     const embedding = await createEmbeddings(message)
     const payload = await retriveChunks(embedding[0],userID)
+    console.log(payload)
     const context = await buildContext(payload)
     const respose = await generateResponse( message,context)
    return res.status(200).json({message:"chat is working successfully",data:{respose,payload}})
