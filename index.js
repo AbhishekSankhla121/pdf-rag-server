@@ -9,6 +9,8 @@ import { retriveChunks } from "./getUserData.js"
 import { buildContext } from "./context.js"
 import { generateResponse } from "./genrateRespose.js"
 import { mkdir } from "node:fs/promises";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
 
 const uploadDir = process.env.VERCEL
   ? "/tmp/pdf-rag-uploads"
