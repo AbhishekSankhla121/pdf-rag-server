@@ -22,9 +22,7 @@ export async function generateResponse(query, context) {
                     If the answer is not available in the context,
                     say you don't know.
 
-                    along with answer always give the information about the file and parapgraph where answer exist
-
-                   
+                    
                     Context:
                     ${context}`
                 },
