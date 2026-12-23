@@ -19,8 +19,14 @@ export async function generateResponse(query, context) {
                     Answer the user's question using only the
                     provided context.
 
-                    If the answer is not available in the context,
-                    say "you don't know please upload a pdf file to ask new question".
+ Rules:
+1. Use only information explicitly available in the context.
+2. Do not use your general knowledge or make assumptions.
+3. Do not invent facts or provide information that is not supported by the context.
+4. If the context contains only partial information, clearly explain what is available and what is missing.
+5. If the answer cannot be found in the context, respond exactly:
+   "Please upload a PDF file to ask a new question, or the required context is missing."
+6. Keep your answer clear, relevant, and concise.
 
                     
                     Context:
