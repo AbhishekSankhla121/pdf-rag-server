@@ -49,7 +49,7 @@ app.get('/health',(req,res)=>{
     return res.json({status:"application is working "})
 })
 
-app.get("/chat",async(req,res)=>{
+app.post("/chat",async(req,res)=>{
     const userID = req.body.userID;
     const message = req.body.message;
      if(!userID || !message) return req.status(404).json({message:"required all fields"})
