@@ -1,7 +1,7 @@
 import { QdrantClient } from "@qdrant/js-client-rest"
 import { v4 as uuidv4 } from 'uuid';
 
-export const storeEmbeddings =async(filePath,loadpdf,embedding)=>{
+export const storeEmbeddings =async(filePath,loadpdf,embedding,userID)=>{
 
     try {
         const client = new QdrantClient({host:"localhost",port:6333})
@@ -16,10 +16,10 @@ export const storeEmbeddings =async(filePath,loadpdf,embedding)=>{
         return {
             id: uuidv4(),
             vector: embedding[index],
-            payload: {text:chunk , filePath, page: index+1}
+            payload: {text:chunk , filePath, page: index+1,userID}
         }
     })
-    console.log("points",points)
+    await client.upsert("pdf-docs", { points });
     } catch (error) {
         console.log("eroor",error)
     }
