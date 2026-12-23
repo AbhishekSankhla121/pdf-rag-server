@@ -39,7 +39,18 @@ const app = express()
 app.use(express.json())
 const PORT = process.env.PORT || 5000
 
-app.use(cors())
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://pdf-rag-client-navy.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 
 app.get('/',(req,res)=>{
     return res.json({status:"application is working "})
