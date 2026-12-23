@@ -2,8 +2,10 @@ import express from "express"
 import cors from 'cors'
 import multer from "multer"
 import { loadPdf } from "./loadpdf.js"
-import { QdrantClient } from "@qdrant/js-client-rest"
+
 import "dotenv"
+import { createEmbeddings } from "./createEmbeddings.js"
+import { storeEmbeddings } from "./storeEmbeddings.js"
 
 const storage  = multer.diskStorage({
     destination: function(req,file,cb){
@@ -29,12 +31,12 @@ app.get('/',(req,res)=>{
 app.post("/upload/pdf", upload.single('pdf'),async(req,res)=>{
    const filePath = req.file.path;
    if(!filePath) return req.status(400).json({message:"unable to upload pdf"})
-   const client = new QdrantClient({url:`http://localhost:6333`})
    const loadpdf = await loadPdf(filePath)
-   const embedding = loadpdf.map((element,index)=>{
-    return element
-   })
-   console.log("emebedding",embedding)
+   const embedding = await createEmbeddings(loadpdf)
+   console.log("working1")
+   if(!embedding.length>0)return req.status(400).json({message:"something is wrong"})
+   const result = await storeEmbeddings(filePath,loadpdf,embedding)
+ console.log("working2")
     return res.json({message:"uploaded"})
 })
 

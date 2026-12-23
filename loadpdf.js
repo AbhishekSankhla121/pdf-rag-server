@@ -10,9 +10,9 @@ export const loadPdf= async(
   });
   try {
    const { pages } = await parser.getText();
-   return pages
+   return pages.map((element)=> element.text)
   } catch (error) {
-    
+    console.log("error while loading pdf",error)
   }
 
 }
